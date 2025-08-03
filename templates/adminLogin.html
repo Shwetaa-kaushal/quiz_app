@@ -1,0 +1,38 @@
+{% extends 'mainLayout.html' %}
+{% block content %}
+<div class="container">
+    <h1 style="font-family:sans-serif;">Admin Login</h1>
+    <div class="tagline-box">
+        <p style="font-size:14px;margin-right: 10px;margin-top: 10px;">🛠️ Admin's Dugout 🏏 – Strategy Starts Here! 🧠📊
+    </div>
+    
+    {% with message = get_flashed_messages() %}
+    {% if message %}
+    {% for msg in message %}
+    <p class="alert alert-danger" style="font-family: sans-serif; font-size:smaller;">
+        {{msg}}
+    </p>
+    {% endfor %}
+    {% endif %}
+    {% endwith %}
+
+
+    <form action="/adminLogin" method="post">
+        <div class="form-row">
+            <label for="" class="email">User Name :</label>
+            <input type="text" name="user" placeholder="Enter your user name"><br>
+            <div class="form-row" style="margin-top: 20px;">
+                <label for="" class="password">Password :</label>
+                <input type="password" name="password" placeholder="Password"><br>
+                <button type="submit" class="signupLogin-btn">Login Now</button>
+            </div>
+        </div>
+    </form>
+    
+    
+    <!-- back to home -->
+    <div class="back" style="text-align:center; margin-top:20px;font-size: 18px;">
+        <a href="{{ url_for('index') }}">← Back to Home</a>
+    </div>
+</div>
+{% endblock %}

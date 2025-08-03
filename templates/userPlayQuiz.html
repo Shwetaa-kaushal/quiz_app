@@ -1,0 +1,95 @@
+{% extends 'userLayout.html' %}
+{% block content %}
+<style>
+     @keyframes backgroundShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+</style>
+<body style="background: linear-gradient(135deg, #12c2e9, #80eb39, #f6eb4f);
+    background-size: 400% 400%;
+    animation: backgroundShift 15s ease infinite;
+">
+    <div class="container  quiz-box">
+        <h1 class="quiz-heading">🎯 Play Quiz</h1>
+        <div class="row">
+            <div class="col">
+                <form action="/userPlayQuiz" method="post">
+                    <select name="level" id="" style="width:100%; padding:10px ;">
+                        <option disabled selected>Choose the level...</option>
+                        <option>1</option>
+                        <option>2</option>
+                        <option>3</option>
+                    </select>
+                    <button type="submit" class="btn btn-outine-primary my-4"> Start </button>
+                </form>
+            </div>
+        </div>
+
+        {% if record %}
+        <p class="quiz-level">Level = {{level}}</p>
+        
+        <form action="/userAnsCheck?level={{level}}" method="post" id="quizForm">
+
+            {% for r in record %}
+            <div class="quiz-question slide {% if loop.index == 1 %}active{% endif %}" id="question{{ loop.index }}">
+                <h3>{{ r[1] }}</h3>
+                <label class="quiz-option">
+                    <input type="radio" name="{{r[0]}}" value="1"> {{ r[2] }}
+                </label>
+                <label class="quiz-option">
+                    <input type="radio" name="{{r[0]}}" value="2"> {{ r[3] }}
+                </label>
+            </div>
+            {% endfor %}
+
+            <div class="text-center mt-4">
+                <button type="button" class="quiz-btn" onclick="prevQuestion()">⏮️ Previous</button>
+                <button type="button" class="quiz-btn" onclick="nextQuestion()">Next ⏭️</button>
+                <button type="submit" class="quiz-submit" id="submitBtn" style="display:none;">🚀 Submit
+                    Now</button>
+            </div>
+        </form>
+
+        {% endif %}
+    </div>
+    <script>
+        let currentIndex = 1;
+        const totalQuestions = document.querySelectorAll('.quiz-question').length;
+
+        function showQuestion(index) {
+            document.querySelectorAll('.quiz-question').forEach((el, i) => {
+                el.classList.remove('active');
+                if (i === index - 1) {
+                    el.classList.add('active');
+                }
+            });
+
+            document.querySelector(".quiz-btn[onclick='prevQuestion()']").style.display = (index === 1) ? 'none' : 'inline-block';
+            document.querySelector(".quiz-btn[onclick='nextQuestion()']").style.display = (index === totalQuestions) ? 'none' : 'inline-block';
+            document.getElementById('submitBtn').style.display = (index === totalQuestions) ? 'inline-block' : 'none';
+        }
+
+        function nextQuestion() {
+            if (currentIndex < totalQuestions) {
+                currentIndex++;
+                showQuestion(currentIndex);
+            }
+        }
+
+        function prevQuestion() {
+            if (currentIndex > 1) {
+                currentIndex--;
+                showQuestion(currentIndex);
+            }
+        }
+
+        // Initialize
+        document.addEventListener("DOMContentLoaded", () => {
+            showQuestion(currentIndex);
+        });
+    </script>
+</body>
+
+{% endblock %}

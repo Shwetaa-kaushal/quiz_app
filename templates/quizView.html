@@ -1,0 +1,46 @@
+{% extends 'adminLayout.html' %}
+{% block content %}
+
+<body>
+    <div class="text-center">
+        <h1>Questions</h1>
+        {% with message = get_flashed_messages() %}
+        {% if message %}
+        {% for msg in message %}
+        <p class="ques-added-flash" style="font-family: sans-serif; font-size:smaller;">
+            {{msg}}
+        </p>
+        {% endfor %}
+        {% endif %}
+        {% endwith %}
+        <div class="table-responsive">
+            <table class="table table-warning table-hover  m-auto">
+                <thead>
+                    <tr>
+                        <th>Ques ID</th>
+                        <th>Level</th>
+                        <th>Question</th>
+                        <th>Option 1</th>
+                        <th>Option 2</th>
+                        <th>Answer</th>
+                        <th>Delete</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for r in record %}
+                    <tr>
+                        <td>{{r[0]}}</td>
+                        <td>{{r[1]}}</td>
+                        <td>{{r[2]}}</td>
+                        <td>{{r[3]}}</td>
+                        <td>{{r[4]}}</td>
+                        <td>{{r[5]}}</td>
+                        <td><a href="/quizDelete?quesID={{r[0]}}"><button class="logout-btn">Delete</button></a></td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    {% endblock %}

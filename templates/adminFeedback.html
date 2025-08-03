@@ -1,0 +1,23 @@
+{% extends 'adminLayout.html' %}
+{% block content %}
+
+<body>
+    <div class="feedback-container">
+    <h1 style="margin: 30px;">📬 User Feedback</h1>
+    
+    {% if contacts %}
+        {% for contact in contacts %}
+            <div class="feedback-box">
+                <p class="name">{{ contact[1] }} ({{ contact[2] }})</p>
+                <p class="message">🗨️ {{ contact[3] }}</p>
+                <p class="date">📅 {{ contact[4] }}</p>
+            </div>
+        {% endfor %}
+    {% else %}
+        <p>No feedback messages yet.</p>
+    {% endif %}
+    </div>
+</body>
+</html>
+
+{% endblock %}

@@ -1,0 +1,36 @@
+{% extends 'mainLayout.html' %}
+{% block content %}
+
+
+<div class="contact-wrapper">
+  <div class="contact-container">
+    <h2 class="contact-head">📩 Contact Us</h2>
+     {% with message = get_flashed_messages() %}
+    {% if message %}
+    {% for msg in message %}
+    <p class="ques-added-flash" style="font-family: sans-serif; font-size:smaller;">
+        {{msg}}
+    </p>
+    {% endfor %}
+    {% endif %}
+    {% endwith %}
+
+    <form method="POST" action="{{ url_for('contact') }}" style="font-family: Arial, Helvetica, sans-serif;">
+      <input type="text" name="name" placeholder="Your Name" required />
+      <input type="email" name="email" placeholder="Your Email" required />
+      <textarea name="message" rows="5" placeholder="Your Message" required></textarea>
+      <button type="submit">Send Message</button>
+
+      <div style="margin-left:160px;margin-top: 30px;">
+        <a href="{{ url_for('index') }}" class="back-home">&larr; Back to Home</a>
+      </div>
+    </form>
+  </div>
+
+  <div class="contact-image">
+    <img src="{{ url_for('static', filename='images/callingg.png') }}" alt="Cricket Player">
+  </div>
+
+</div>
+
+{% endblock %}

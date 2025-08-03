@@ -1,0 +1,41 @@
+{% extends 'adminLayout.html' %}
+{% block content %}
+
+
+<body>
+
+    <div class="dashboard">
+        <h1>WELCOME TO THE ADMIN DASHBOARD ! 🏏</h1>
+        <img src="/static/images/adminmascot.png" alt="Mascot" class="mascot" style="margin-top: -10px;">
+
+        <p class="quote" style="margin-top: -30px; margin-bottom: 50px;">"Runs, ranks, and responsibilities — just
+            another day in the admin dugout! 🏆📊🔥"</p>
+
+
+        <div class="admin-buttons">
+
+            <button class="admin-button">
+                <div class="icon">📋</div><a href="/quizForm">Edit Questions</a>
+            </button>
+            <button class="admin-button">
+                <div class="icon">📈</div><a href="/quizView">View Question</a>
+            </button>
+        </div>
+        <div class="admin-buttons" style="margin-top: 30px;">
+
+            <button class="admin-button">
+                <div class="icon">👥</div><a href="/userRecord">Registered User</a>
+            </button>
+            <button class="admin-button">
+                <div class="icon">💬</div>
+                <a href="/adminFeedback">User Feedback</a>
+            </button>
+        </div>
+    </div>
+
+</body>
+
+</html>
+
+
+{% endblock %}

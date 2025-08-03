@@ -1,0 +1,44 @@
+{% extends 'mainLayout.html' %}
+{% block content %}
+<div class="container">
+    <h1 style="font-family:sans-serif;">User Login</h1>
+    <div class="tagline-box">
+        <p style="font-size:14px;margin-right: 10px;margin-top: 10px;">"No toss here — you're already chosen to
+            play! 🎲🚫"
+    </div>
+
+    </p>
+    {% with message = get_flashed_messages() %}
+    {% if message %}
+    {% for msg in message %}
+    <p class="alert alert-danger" style="font-family: sans-serif; font-size:smaller;">
+        {{msg}}
+    </p>
+    {% endfor %}
+    {% endif %}
+    {% endwith %}
+    <form action="/userLogin" method="post">
+        <div class="form-row">
+            <label for="" class="email">Email :</label>
+            <input type="text" name="email" placeholder="Enter your email..."><br>
+            <div class="form-row" style="margin-top: 20px;">
+            <label for="" class="password">Password :</label>
+            <input type="password" name="password" placeholder="Password"><br>
+            <button type="submit" class="signupLogin-btn">Login Now</button>
+            </div>
+        </div>
+    </form>
+    <div class="log"
+        style="text-align: left; font-family:Arial, Helvetica, sans-serif; font-size: 15px;margin-top: 10px;">
+        <P>Don't you have an account? <a href="/userSignup" class="signup-link">Signup Now</a></P>
+    </div>
+    <!-- <div class="login-links">
+        <a href="#">Forgot Password?</a> |
+        <a href="/userPassword">Reset Password</a>
+    </div> -->
+    <!-- back to home -->
+    <div class="back" style="text-align:center; margin-top:20px;font-size: 18px;">
+        <a href="{{ url_for('index') }}">← Back to Home</a>
+    </div>
+</div>
+{% endblock %}
